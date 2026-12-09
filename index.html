@@ -316,7 +316,7 @@
     /* Velgeren */
     .velg{background:var(--coal);color:var(--bone);padding:clamp(24px,2.6vw,34px) 0 clamp(28px,3vw,40px);border-top:1px solid var(--line-d)}
     .velg h2{font-size:clamp(1.6rem,2.2vw,2.05rem);line-height:1.08;margin-bottom:18px}
-    .velg ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .velg ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
     .velg li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px;height:100%;padding:16px 20px;border:1px solid rgba(244,240,232,.28);transition:border-color .2s,background .2s}
     .velg b{font-family:var(--disp);font-weight:500;font-size:clamp(1.5rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.01em;transition:color .2s}
     .velg small{grid-column:1;font-size:.86rem;line-height:1.4;color:var(--muted-l)}
@@ -372,6 +372,7 @@
     }
     @media(max-width:1020px){
       .velg ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .velg li:first-child{grid-column:1/-1}
     }
     @media(max-width:720px){
       .hero h1 .rest{font-size:.52em}
@@ -522,9 +523,10 @@
     <div class="wrap">
       <h2 id="velg-tittel">Hva trenger du hjelp til?</h2>
       <ul>
-        <li><a href="https://synligbedrift.no/fotograf-lillehammer/"><b>Bilder</b><small>Folk i jobb, til nettside og annonser</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
-        <li><a href="https://synligbedrift.no/videoproduksjon-lillehammer/"><b>Film</b><small>Filmet, klippet og ferdig</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
         <li><a href="https://synligbedrift.no/nettsider-lillehammer/"><b>Nettside</b><small>Designforslag innen 24 timer</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
+        <li><a href="https://synligbedrift.no/nettbutikk-lillehammer/"><b>Nettbutikk</b><small>Satt opp i Shopify, med bildene</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
+        <li><a href="https://synligbedrift.no/videoproduksjon-lillehammer/"><b>Film</b><small>Filmet, klippet og ferdig</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
+        <li><a href="https://synligbedrift.no/fotograf-lillehammer/"><b>Bilder</b><small>Folk i jobb, til nettside og annonser</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
         <li><a href="https://synligbedrift.no/annonsering-lillehammer/"><b>Annonser</b><small>Facebook, Instagram og Google</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
       </ul>
       <p class="annet">Noe annet? <a href="#tjenester">Se alt jeg hjelper med</a>, eller ring <a href="tel:+4794474444">944 74 444</a>.</p>
@@ -540,24 +542,6 @@
       </div>
       <ul class="fliser">
         <li class="flis">
-          <img src="assets/img/baand-foto.webp?v=3" alt="Anleggsarbeider med hjelm som smiler, fotografert på jobb" width="640" height="427" loading="lazy" decoding="async" />
-          <h3><a href="https://synligbedrift.no/bedriftsfoto-i-lillehammer/">Foto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
-          <p class="lovnad">Jeg kommer og tar bildene, på jobben og med folkene dine.</p>
-          <p class="smaa">Vi avtaler prisen først, og du ser bildene før du bestemmer deg.</p>
-          <a class="ogsaa" href="https://synligbedrift.no/fotograf-lillehammer/">Fotograf i Lillehammer</a>
-        </li>
-        <li class="flis">
-          <img src="assets/img/baand-film.webp?v=3" alt="Stillbilde fra film: småbåthavn og by sett fra lufta" width="640" height="427" loading="lazy" decoding="async" />
-          <h3><a href="https://synligbedrift.no/videoproduksjon-lillehammer/">Film <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
-          <p class="lovnad">Jeg filmer, klipper og leverer ferdig film.</p>
-          <a class="ogsaa" href="https://synligbedrift.no/reklamefilm-lillehammer/">Reklamefilm til annonser</a>
-        </li>
-        <li class="flis">
-          <img src="assets/img/baand-drone.webp" alt="Dronefoto av Hafjell med hytter og utsikt over dalen" width="640" height="427" loading="lazy" decoding="async" />
-          <h3><a href="https://synligbedrift.no/drone-lillehammer/">Drone <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
-          <p class="lovnad">Bilder og film fra lufta, av eiendom, bygg, anlegg og arrangement.</p>
-        </li>
-        <li class="flis">
           <img src="assets/img/baand-nettside.webp?v=3" alt="Skjermbilde av nettsiden til Kim Kran" width="640" height="427" loading="lazy" decoding="async" />
           <h3><a href="https://synligbedrift.no/nettsider-lillehammer/">Nettsider <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
           <p class="lovnad">Innen 24&nbsp;timer har du et designforslag.</p>
@@ -570,10 +554,28 @@
           <p class="lovnad">Nettbutikk i Shopify. Jeg setter opp butikken og tar bildene.</p>
         </li>
         <li class="flis">
+          <img src="assets/img/baand-film.webp?v=3" alt="Stillbilde fra film: småbåthavn og by sett fra lufta" width="640" height="427" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/videoproduksjon-lillehammer/">Film <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Jeg filmer, klipper og leverer ferdig film.</p>
+          <a class="ogsaa" href="https://synligbedrift.no/reklamefilm-lillehammer/">Reklamefilm til annonser</a>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-foto.webp?v=3" alt="Anleggsarbeider med hjelm som smiler, fotografert på jobb" width="640" height="427" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/bedriftsfoto-i-lillehammer/">Foto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Jeg kommer og tar bildene, på jobben og med folkene dine.</p>
+          <p class="smaa">Vi avtaler prisen først, og du ser bildene før du bestemmer deg.</p>
+          <a class="ogsaa" href="https://synligbedrift.no/fotograf-lillehammer/">Fotograf i Lillehammer</a>
+        </li>
+        <li class="flis">
           <img src="assets/img/baand-annonser.webp?v=3" alt="Logoene til Facebook, Instagram og Google" width="640" height="428" loading="lazy" decoding="async" />
           <h3><a href="https://synligbedrift.no/annonsering-lillehammer/">Annonser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
           <p class="lovnad">Jeg setter opp annonsene og følger med på dem.</p>
           <a class="ogsaa" href="https://synligbedrift.no/betalt-sok-pa-google/">Betalt søk på Google</a>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-drone.webp" alt="Dronefoto av Hafjell med hytter og utsikt over dalen" width="640" height="427" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/drone-lillehammer/">Drone <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Bilder og film fra lufta, av eiendom, bygg, anlegg og arrangement.</p>
         </li>
         <li class="flis">
           <img src="assets/img/baand-google.webp?v=3" alt="Google-logoen og en kartnål" width="640" height="428" loading="lazy" decoding="async" />
@@ -686,10 +688,10 @@
             <fieldset>
               <legend>Hva vil du ha?</legend>
               <div class="valg">
-                <label><input type="radio" name="valg" value="bilder" /><span>Bilder</span></label>
-                <label><input type="radio" name="valg" value="film" /><span>Film</span></label>
                 <label><input type="radio" name="valg" value="hjemmeside" /><span>Designforslag</span></label>
                 <label><input type="radio" name="valg" value="nettbutikk" /><span>Nettbutikk</span></label>
+                <label><input type="radio" name="valg" value="film" /><span>Film</span></label>
+                <label><input type="radio" name="valg" value="bilder" /><span>Bilder</span></label>
                 <label><input type="radio" name="valg" value="annonser" /><span>Annonser</span></label>
                 <label><input type="radio" name="valg" value="google" /><span>Google-sjekk</span></label>
                 <label><input type="radio" name="valg" value="ai" /><span>AI-sjekk</span></label>
