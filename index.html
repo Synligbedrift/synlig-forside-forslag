@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synlig Bedrift | Foto, film og nettsider i Lillehammer</title>
+  <meta name="description" content="Jeg tar bilder og film og lager nettsider for bedrifter i Lillehammer og Innlandet. Ring 944 74 444." />
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+
+  <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="preload" as="image" href="assets/img/foto-interoptik-harald-lupe.webp" imagesrcset="assets/img/foto-interoptik-harald-lupe-800.webp 800w, assets/img/foto-interoptik-harald-lupe-1200.webp 1200w, assets/img/foto-interoptik-harald-lupe.webp 1600w, assets/img/foto-interoptik-harald-lupe-2000.webp 2000w" imagesizes="(max-width: 720px) 165vw, (max-width: 1020px) 130vw, 75vw" fetchpriority="high" />
+  <link rel="stylesheet" href="assets/css/synlig2.css?v=10" />
+
+  <style>
+    /* Cormorant Garamond, fra designmanualen og SB-skjoldet. Selvhostet. */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/cormorant-latin.woff2) format('woff2')}
+    :root{
+      --coal:#171310;
+      --coal-2:#211c17;
+      --bone:#f4f0e8;
+      --amber:#c0762c;
+      --amber-2:#d98c3f;
+      --amber-m:#8f5518;
+      --muted:#5f574d;
+      --muted-l:#b8ac9c;
+      --line:rgba(23,19,16,.14);
+      --line-d:rgba(244,240,232,.16);
+      --kant:max(28px,calc((100vw - 1240px)/2 + 28px));
+      --luft:clamp(88px,11vw,164px);
+      --disp:'Cormorant Garamond',Georgia,serif;
+      --ut:cubic-bezier(.16,1,.3,1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scrollbar-color:var(--muted) var(--coal)}
+    body{font-family:'Inter',sans-serif;background:var(--coal);color:var(--coal);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body::after{display:none}
+    ::selection{background:var(--amber-2);color:var(--coal)}
+    :focus-visible{outline:2px solid var(--coal);outline-offset:4px}
+    .hero :focus-visible,.arbeid :focus-visible,.bestill :focus-visible,.mobile-menu :focus-visible,footer :focus-visible,header :focus-visible{outline-color:var(--bone)}
+    img,video{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+    section{padding:0}
+    section[id],h3[id]{scroll-margin-top:56px}
+
+    h1,h2,h3{font-family:var(--disp);font-weight:500;text-transform:none;letter-spacing:-.022em;text-wrap:balance;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+
+    /* ── Header: alltid mørk, så den ikke hopper mellom to uttrykk ── */
+    header.site{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 0;transition:background .3s,padding .3s}
+    header.site.solid{background:var(--coal);box-shadow:none;backdrop-filter:none;padding:14px 0}
+    header.site .wrap{display:flex;align-items:center;justify-content:space-between}
+    header.site .logo,header.site.solid .logo{font-family:var(--disp);font-weight:600;font-size:.86rem;text-transform:uppercase;letter-spacing:.16em;color:var(--bone)}
+    .logo em{font-style:normal;color:var(--amber-2)}
+    header.site nav.desktop{display:flex;gap:38px;align-items:center}
+    header.site nav.desktop a,header.site.solid nav.desktop a{font-size:.88rem;font-weight:500;color:var(--bone);transition:color .2s}
+    header.site nav.desktop a:hover,header.site.solid nav.desktop a:hover{color:var(--amber-2)}
+    .nav-tel{font-variant-numeric:tabular-nums;border-bottom:1px solid rgba(244,240,232,.45);padding-bottom:2px}
+    .burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;margin:-14px -8px -14px 0;position:relative}
+    .burger span,header.site.solid .burger span{position:absolute;left:8px;width:28px;height:1.5px;background:var(--bone);transition:all .25s}
+    .burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+    body.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+    body.menu-open .burger span:nth-child(2){opacity:0}
+    body.menu-open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
+    .mobile-menu{position:fixed;inset:0;background:var(--coal);z-index:99;display:flex;flex-direction:column;justify-content:center;padding:40px 28px;gap:10px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+    body.menu-open .mobile-menu{opacity:1;visibility:visible}
+    .mobile-menu a{font-family:var(--disp);font-weight:500;font-size:1.9rem;letter-spacing:-.02em;text-transform:none;color:var(--bone);padding:6px 0}
+
+    /* ── Knapper ── */
+    .btn{display:inline-block;font-weight:600;font-size:.95rem;line-height:1.3;padding:16px 30px;border-radius:0;text-align:center;transition:background .2s,color .2s,border-color .2s;cursor:pointer;border:none;font-family:inherit}
+    .btn-lys{background:var(--bone);color:var(--coal)}
+    .btn-lys:hover{background:#fff}
+    .btn-ghost{border:1px solid rgba(244,240,232,.4);color:var(--bone);padding:15px 29px}
+    .btn-ghost:hover{border-color:var(--bone)}
+
+    /* ── Hero: fotografiet får være et fotografi ── */
+    .hero{display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);align-items:stretch;min-height:100svh;padding:0;background:var(--coal);color:var(--bone)}
+    .hero::before,.hero::after{display:none}
+    .hero-tekst{display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(32px,5vw,72px) clamp(44px,8vh,84px) var(--kant)}
+    .hero h1{font-weight:500;font-size:clamp(2.5rem,4.35vw,4.4rem);line-height:1.05;margin-bottom:30px;animation:inn 1s var(--ut) both}
+    .hero h1 .rest{display:block;color:var(--muted-l)}
+    @keyframes inn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+    .hero-tekst>p{text-wrap:pretty;max-width:30em;font-size:1.08rem;line-height:1.55;color:rgba(244,240,232,.86);margin-bottom:34px}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-foto{position:relative;overflow:hidden;min-height:320px;margin:0;background:var(--coal-2)}
+    .hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 30%;animation:rolig 2.2s var(--ut) both}
+    @keyframes rolig{from{transform:scale(1.04)}to{transform:none}}
+    .hero-foto::before{content:"";position:absolute;inset:0 0 auto;height:150px;z-index:1;background:linear-gradient(180deg,rgba(23,19,16,.72),rgba(23,19,16,0))}
+    .hero-foto::after{content:"";position:absolute;inset:auto 0 0;height:110px;z-index:1;background:linear-gradient(0deg,rgba(23,19,16,.62),rgba(23,19,16,0))}
+    .hero-foto figcaption{position:absolute;left:24px;bottom:18px;z-index:2;color:rgba(244,240,232,.9);font-size:.78rem;line-height:1.35}
+
+    /* ── Tilbudene ── */
+    .tilbud{background:var(--bone);padding:var(--luft) 0}
+    .tilbud-hode{display:flex;justify-content:space-between;align-items:baseline;gap:18px 40px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
+    .tilbud-hode h2,.arbeid-hode h2,.bestill h2{font-size:clamp(2.1rem,3.7vw,3.5rem);line-height:1.06}
+    .tilbud-hode p{font-size:1.05rem;color:var(--muted)}
+    .rader{list-style:none;border-bottom:1px solid var(--line)}
+    .rad{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 190px;gap:14px clamp(24px,4vw,56px);align-items:baseline;padding:clamp(28px,3vw,42px) 0;border-top:1px solid var(--line)}
+    .rad h3{font-size:clamp(1.45rem,2.25vw,2.05rem);line-height:1.14;text-wrap:wrap;transition:color .25s}
+    .rad .lovnad{font-size:1.06rem;font-weight:500;line-height:1.45;margin-bottom:6px}
+    .rad .smaa{font-size:.93rem;line-height:1.5;color:var(--muted)}
+    .rad .smaa a{position:relative;z-index:1;display:block;width:fit-content;margin-top:4px;color:var(--coal);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(23,19,16,.35);white-space:nowrap;transition:text-decoration-color .2s}
+    .rad .smaa a:hover{text-decoration-color:var(--coal)}
+    .ga{display:inline-flex;align-items:center;justify-content:flex-end;gap:12px;font-weight:600;font-size:.95rem;white-space:nowrap}
+    .ga svg{width:16px;height:16px;flex:none;color:var(--amber-m);transition:transform .35s var(--ut)}
+    @media(hover:hover){
+      .rad:hover h3{color:var(--amber-m)}
+      .rad:hover .ga svg{transform:translateX(7px)}
+    }
+    .andre,.stige-linje{max-width:50em;font-size:1rem;line-height:1.6;color:var(--muted)}
+    .andre{margin-top:36px}
+    .stige-linje{margin-top:4px}
+    .andre a{color:var(--coal);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(23,19,16,.35)}
+    .andre a:hover{text-decoration-color:var(--coal)}
+    .andre a[href^="tel"]{white-space:nowrap}
+
+    /* ── Arbeidet ── */
+    .arbeid{background:var(--coal);color:var(--bone);padding:var(--luft) 0}
+    .arbeid-hode{display:flex;justify-content:space-between;align-items:baseline;gap:18px 40px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
+    .arbeid-hode p{color:var(--muted-l);font-size:1.05rem}
+    .fullbredde{margin:0 0 clamp(48px,6vw,88px)}
+    .fullbredde img{width:100%;height:min(86svh,62vw);object-fit:cover;object-position:50% 0}
+    .fullbredde figcaption,.verk figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-size:.85rem;line-height:1.35;color:var(--muted-l)}
+    .fullbredde figcaption{padding-left:var(--kant);padding-right:var(--kant)}
+    .fullbredde figcaption b,.verk figcaption b{font-weight:500;color:var(--bone)}
+    .galleri{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(16px,2vw,28px)}
+    .verk{display:flex;flex-direction:column;min-width:0;margin:0}
+    .verk .ramme{position:relative;display:block;flex:1;overflow:hidden;background:var(--coal-2);aspect-ratio:var(--f,3/2)}
+    .verk.fyll .ramme{aspect-ratio:auto;min-height:280px}
+    .verk img,.verk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .verk figcaption span{white-space:nowrap}
+    .verk a.ramme img{transition:transform .9s var(--ut)}
+    .verk a.ramme:hover img{transform:scale(1.015)}
+    .s8{grid-column:span 8}.s4{grid-column:span 4}
+    .spill{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;background:linear-gradient(0deg,rgba(23,19,16,.55),rgba(23,19,16,0) 42%);border:none;cursor:pointer;color:var(--bone);font:inherit;text-align:left}
+    .spill[hidden]{display:none}
+    .spill span{display:inline-flex;align-items:center;gap:12px;padding:0 0 22px 24px;font-weight:500;font-size:1rem}
+    .spill svg{width:13px;height:13px;fill:currentColor;transition:transform .35s var(--ut)}
+    .spill:hover svg{transform:scale(1.25)}
+    .mer-arbeid{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:clamp(40px,5vw,64px);font-size:.95rem;font-weight:500}
+    .mer-arbeid a{display:inline-flex;align-items:center;gap:10px}
+    .mer-arbeid svg{width:14px;height:14px;color:var(--amber-2);transition:transform .35s var(--ut)}
+    .mer-arbeid a:hover svg{transform:translateX(5px)}
+
+    /* ── Kunder ── */
+    .kunder{background:var(--bone);padding:clamp(56px,6vw,88px) 0}
+    .kunder h2{font-family:'Inter',sans-serif;font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-bottom:32px}
+    .logos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:30px 42px}
+    .logos img{margin:0;filter:grayscale(1);opacity:.8;max-height:40px;max-width:112px;width:auto;height:auto;transition:opacity .3s}
+    .logos img:hover{opacity:1}
+
+    /* ── Avslutning ── */
+    .bestill{background:var(--coal);color:var(--bone);padding:var(--luft) 0}
+    .bestill-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(48px,8vw,120px);align-items:start}
+    .bestill h2{margin-bottom:26px}
+    .tel-stor{display:inline-block;font-family:var(--disp);font-weight:500;font-size:clamp(2.8rem,6vw,5.6rem);line-height:1.05;letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--amber-2);transition:color .2s}
+    .tel-stor:hover{color:#e8a361}
+    .kanaler{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .lovet{margin:14px 0 clamp(40px,5vw,64px);font-size:1.05rem;color:rgba(244,240,232,.86)}
+    .lovet a{display:inline-block;margin-left:16px;font-weight:500;color:var(--bone);border-bottom:1px solid rgba(244,240,232,.45);padding-bottom:1px}
+    .lovet a:hover{color:var(--amber-2);border-color:var(--amber-2)}
+    .roger{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:end;max-width:40em}
+    .roger img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;mix-blend-mode:lighten}
+    .roger p{font-size:1rem;line-height:1.55;color:rgba(244,240,232,.86)}
+    .roger a{display:inline-block;margin-top:10px;font-weight:500;font-size:.95rem;border-bottom:1px solid rgba(244,240,232,.45);padding-bottom:1px}
+    .roger a:hover{color:var(--amber-2);border-color:var(--amber-2)}
+    .bestill .skjema-tittel{font-size:clamp(1.45rem,2.25vw,2.05rem);line-height:1.14;margin-bottom:28px}
+    .skjema fieldset{border:none;margin-bottom:26px}
+    .skjema legend,.skjema label.felt{display:block;font-weight:500;font-size:.88rem;color:var(--muted-l);margin-bottom:10px}
+    .valg{display:flex;flex-wrap:wrap;gap:8px}
+    .valg label{position:relative;cursor:pointer}
+    .valg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .valg span{display:block;padding:9px 14px;border:1px solid var(--line-d);font-weight:500;font-size:.9rem;line-height:1.25;color:rgba(244,240,232,.9);transition:background .2s,color .2s,border-color .2s}
+    .valg label:hover span{border-color:rgba(244,240,232,.55)}
+    .valg input:checked+span{background:var(--bone);border-color:var(--bone);color:var(--coal)}
+    .valg input:focus-visible+span{outline:2px solid var(--bone);outline-offset:3px}
+    .rad2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+    .rad2 .hel{grid-column:1/-1}
+    .skjema .felt-boks{margin-bottom:24px}
+    .skjema label.felt{margin-bottom:2px}
+    .skjema input[type=text]{width:100%;min-height:46px;padding:8px 0;border:none;border-bottom:1px solid rgba(244,240,232,.45);border-radius:0;background:transparent;color:var(--bone);caret-color:var(--amber-2);font:inherit;font-size:1.02rem;transition:border-color .2s}
+    .skjema input[type=text]:hover{border-color:rgba(244,240,232,.7)}
+    .skjema input[type=text]:focus{outline:none;border-color:var(--bone);box-shadow:0 1px 0 var(--bone)}
+    .skjema input:-webkit-autofill{-webkit-text-fill-color:var(--bone);-webkit-box-shadow:0 0 0 60px var(--coal) inset;caret-color:var(--amber-2)}
+    .skjema input[aria-invalid=true]{border-color:var(--amber-2);box-shadow:0 1px 0 var(--amber-2)}
+    .skjema .send{width:100%;margin-top:6px}
+    .skjema .send:disabled{opacity:.65;cursor:wait}
+    .skjema .fotnote{margin-top:14px;font-size:.85rem;line-height:1.45;color:var(--muted-l)}
+    .skjema .fotnote a{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+    .skjema .feil{margin-top:14px;color:var(--amber-2);font-size:.95rem;font-weight:500}
+    .skjema .feil a{text-decoration:underline;white-space:nowrap}
+    #form-success:focus{outline:none}
+    #form-success h3{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.08;margin-bottom:12px}
+    #form-success p{font-size:1.05rem;line-height:1.55;color:rgba(244,240,232,.86)}
+
+    /* ── Kort om Synlig Bedrift ── */
+    .kort-om{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(48px,8vw,120px);margin-top:clamp(64px,8vw,112px);padding-top:clamp(28px,3vw,42px);border-top:1px solid var(--line-d)}
+    .kort-om h2{font-family:'Inter',sans-serif;font-size:.95rem;font-weight:500;letter-spacing:0;line-height:1.6;color:var(--bone)}
+    .kort-om p{font-size:.95rem;line-height:1.65;color:var(--muted-l)}
+    .kort-om a{color:rgba(244,240,232,.92);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(244,240,232,.35)}
+    .kort-om a:hover{text-decoration-color:var(--bone)}
+
+    /* ── Mobil: ring og melding ── */
+    .ringlinje{display:none}
+
+    /* ── Footer ── */
+    footer{background:var(--coal);color:var(--muted-l);padding:56px 0 40px;border-top:1px solid var(--line-d)}
+    .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:.85rem}
+    .foot .fl{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--bone);font-size:.8rem;margin-bottom:10px}
+    .foot .fl em{color:var(--amber-2)!important}
+    .foot a:hover{color:var(--bone)}
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .hero h1,.hero-foto img{animation:none}
+      .ga svg,.mer-arbeid svg,.spill svg,.verk a.ramme img{transition:none}
+    }
+
+    /* ── Responsivt ── */
+    @media(max-width:1020px){
+      .hero{display:flex;flex-direction:column;min-height:0}
+      .hero-foto{order:-1;height:56svh;min-height:340px;flex:none}
+      .hero-foto img{object-position:62% 30%}
+      .hero-foto figcaption{left:28px}
+      .hero-tekst{padding:44px 28px 56px}
+      .hero h1{font-size:clamp(2.1rem,6.6vw,3.6rem)}
+      .rad{grid-template-columns:minmax(0,1fr) 180px;gap:12px 28px}
+      .rad h3{grid-column:1/-1}
+      .bestill-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:720px){
+      header.site nav.desktop{display:none}
+      .burger{display:block}
+      header.site{padding:18px 0}
+      .wrap{padding:0 20px}
+      .hero-foto{height:50svh;min-height:300px}
+      .hero-foto figcaption{left:20px;bottom:14px;font-size:.74rem}
+      .hero-tekst{padding:32px 20px 44px}
+      .hero h1{font-size:clamp(1.95rem,9vw,3rem);margin-bottom:20px}
+      .hero-tekst>p{font-size:1.04rem;margin-bottom:26px}
+      .hero-cta .btn{flex:1 1 100%}
+      .rad{grid-template-columns:1fr;gap:10px}
+      .ga{justify-content:flex-start;margin-top:8px;padding:6px 0}
+      .galleri{grid-template-columns:1fr;gap:36px}
+      .s8,.s4{grid-column:auto}
+      .verk.fyll .ramme{aspect-ratio:var(--f,3/2);min-height:0;flex:none}
+      .fullbredde img{height:auto;aspect-ratio:4/3}
+      .fullbredde figcaption{padding-left:20px;padding-right:20px}
+      .logos{justify-content:flex-start;gap:26px 32px}
+      .logos img{max-height:34px;max-width:96px}
+      .roger{grid-template-columns:1fr;gap:18px}
+      .roger img{max-width:280px}
+      .rad2{grid-template-columns:1fr}
+      .kort-om{grid-template-columns:1fr}
+      .ringlinje{display:grid;grid-template-columns:3fr 2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--coal);color:var(--bone);font-weight:600;font-size:.98rem;text-align:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s var(--ut)}
+      .ringlinje a{padding:13px 8px}
+      .ringlinje a:first-child{background:var(--bone);color:var(--coal)}
+      .ringlinje a+a{border:1px solid rgba(244,240,232,.4);padding:12px 8px}
+      .ringlinje.vis{transform:none}
+      footer{padding-bottom:96px}
+    }
+
+    /* ── Cormorant: større grad og lettere tracking enn Archivo trengte ── */
+    h1,h2,h3,.hero h1{font-weight:500;letter-spacing:-.01em}
+    .hero h1{font-size:clamp(2.9rem,5.2vw,5.3rem);line-height:1}
+    .tilbud-hode h2,.arbeid-hode h2,.bestill h2{font-size:clamp(2.5rem,4.4vw,4.2rem);line-height:1.02}
+    .rad h3{font-size:clamp(1.75rem,2.7vw,2.5rem);line-height:1.08}
+    .bestill .skjema-tittel{font-size:clamp(1.75rem,2.7vw,2.5rem)}
+    .tel-stor{font-weight:500;font-size:clamp(3.2rem,6.8vw,6.4rem)}
+    .logo,.foot .fl{font-weight:600;letter-spacing:.12em}
+    @media(max-width:720px){
+      .hero h1{font-size:clamp(2.2rem,10.4vw,3.3rem)}
+    }
+    /* ── Båndet under toppen: alle seks tilbudene, med bilde ── */
+    .baand{background:var(--coal);color:var(--bone);padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--line-d)}
+    .baand-kort{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+    .baand-kort a{display:block}
+    .baand-kort img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--coal-2);transition:opacity .2s}
+    .baand-kort b{display:block;margin-top:12px;font-family:var(--disp);font-weight:500;font-size:clamp(1.25rem,1.6vw,1.5rem);line-height:1.08}
+    .baand-kort small{display:block;margin-top:4px;font-size:.8rem;line-height:1.4;color:var(--muted-l)}
+    .baand-kort a:hover b{color:var(--amber-2)}
+    .baand-kort a:hover img{opacity:.85}
+    @media(max-width:1020px){.baand-kort{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}}
+    /* PC: toppen + båndet skal stå på første skjerm (Roger 13.11.2026).
+       --baand-h er båndets høyde regnet fra bredden: luft + bildehøyde (kortbredde × 2/3) + tekst. 7 kort fra 15.11.2026; «Synlig på Google» går over to linjer, derav 108px. */
+    @media(min-width:1021px){
+      .hero{--baand-h:calc(2*clamp(28px,3vw,40px) + (min(100vw,1240px) - 56px - 6*clamp(12px,1.6vw,24px))*2/21 + 108px);min-height:max(520px,calc(100svh - var(--baand-h)))}
+      .hero-tekst{padding-top:96px;padding-bottom:clamp(32px,5vh,64px)}
+      .hero h1{font-size:clamp(2.6rem,min(5.2vw,7.2svh),5.3rem);margin-bottom:22px}
+      .hero-tekst>p{margin-bottom:26px}
+    }
+    @media(max-width:720px){
+      .baand{padding:24px 0}
+      .baand-kort b{font-size:1.12rem;margin-top:8px}
+      .baand-kort small{display:none}
+    }
+    
+    /* ── Logoen: tung, bred Archivo i versaler, som før (Roger 03.11.2026) ── */
+    @font-face{font-family:"Archivo Logo";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/archivo-expanded-black.ttf) format("truetype")}
+    header.site .logo,header.site.solid .logo,.foot .fl:has(em){font-family:"Archivo Logo","Archivo",sans-serif;font-weight:900;font-size:1rem;letter-spacing:.02em;text-transform:uppercase;color:var(--bone)}
+    .foot .fl:has(em){font-size:.95rem}
+    /* ══ FORSLAG 09.12.2026: velger, ni fliser, ringefelt. Samme uttrykk som resten av forsiden. ══ */
+    .skjema textarea{display:block;width:100%;min-height:46px;padding:8px 0;border:none;border-bottom:1px solid rgba(244,240,232,.45);border-radius:0;background:transparent;color:var(--bone);caret-color:var(--amber-2);font:inherit;font-size:1.02rem;line-height:1.45;resize:vertical;transition:border-color .2s}
+    .skjema textarea::placeholder{color:var(--muted-l);opacity:.8}
+    .skjema textarea:hover{border-color:rgba(244,240,232,.7)}
+    .skjema textarea:focus{outline:none;border-color:var(--bone);box-shadow:0 1px 0 var(--bone)}
+    .velg :focus-visible,.ringlinje :focus-visible{outline-color:var(--bone)}
+
+    /* Toppen: slagordet stort, resten av setningen under */
+    .hero h1 .linje{display:block;white-space:nowrap}
+    .hero h1 .rest{margin-top:.5em;font-size:.44em;line-height:1.18;letter-spacing:-.005em;max-width:19em;text-wrap:balance}
+
+    /* Velgeren */
+    .velg{background:var(--coal);color:var(--bone);padding:clamp(24px,2.6vw,34px) 0 clamp(28px,3vw,40px);border-top:1px solid var(--line-d)}
+    .velg h2{font-size:clamp(1.6rem,2.2vw,2.05rem);line-height:1.08;margin-bottom:18px}
+    .velg ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .velg li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px;height:100%;padding:16px 20px;border:1px solid rgba(244,240,232,.28);transition:border-color .2s,background .2s}
+    .velg b{font-family:var(--disp);font-weight:500;font-size:clamp(1.5rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.01em;transition:color .2s}
+    .velg small{grid-column:1;font-size:.86rem;line-height:1.4;color:var(--muted-l)}
+    .velg svg{grid-column:2;grid-row:1/3;width:17px;height:17px;color:var(--amber-2);transition:transform .35s var(--ut)}
+    .velg li a:hover{border-color:var(--bone);background:rgba(244,240,232,.04)}
+    .velg li a:hover b{color:var(--amber-2)}
+    .velg li a:hover svg{transform:translateX(5px)}
+    .velg .annet{margin-top:16px;font-size:.93rem;color:var(--muted-l)}
+    .velg .annet a{color:var(--bone);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(244,240,232,.45);white-space:nowrap}
+    .velg .annet a:hover{text-decoration-color:var(--bone)}
+
+    /* Flisene */
+    .fliser{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,60px) clamp(16px,2vw,28px)}
+    .flis{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+    .flis img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--coal-2);transition:opacity .2s}
+    .flis h3{margin-top:16px;font-size:clamp(1.75rem,2.4vw,2.2rem);line-height:1.08;text-wrap:wrap;transition:color .25s}
+    .flis h3 a{display:inline-flex;align-items:center;gap:12px}
+    .flis h3 a::after{content:"";position:absolute;inset:0}
+    .flis h3 svg{width:16px;height:16px;flex:none;color:var(--amber-m);transition:transform .35s var(--ut)}
+    .flis .lovnad{margin-top:8px;font-size:1.03rem;font-weight:500;line-height:1.45;text-wrap:pretty}
+    .flis .smaa{margin-top:4px;font-size:.93rem;line-height:1.5;color:var(--muted);text-wrap:pretty}
+    .flis .ogsaa{position:relative;z-index:1;margin-top:6px;padding:4px 0;font-size:.93rem;color:var(--coal);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(23,19,16,.35);transition:text-decoration-color .2s}
+    .flis .ogsaa:hover{text-decoration-color:var(--coal)}
+    @media(hover:hover){
+      .flis:hover h3{color:var(--amber-m)}
+      .flis:hover h3 svg{transform:translateX(7px)}
+      .flis:hover img{opacity:.9}
+    }
+    .tilbud .stige-linje{margin-top:clamp(36px,4vw,56px);max-width:50em}
+
+    /* Ringefeltet: nederst i det lyse feltet, bak en tynn linje */
+    .ringfelt{display:flex;justify-content:space-between;align-items:center;gap:22px 48px;flex-wrap:wrap;margin-top:clamp(36px,4vw,56px);padding-top:clamp(28px,3vw,42px);border-top:1px solid var(--line)}
+    .ringfelt h2{font-size:clamp(1.75rem,2.7vw,2.5rem);line-height:1.08}
+    .ringfelt p{margin-top:6px;font-size:1.05rem;color:var(--muted)}
+    .knapper{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-kull{background:var(--coal);color:var(--bone);font-variant-numeric:tabular-nums}
+    .btn-kull:hover{background:var(--amber-m)}
+    .btn-kant{border:1px solid rgba(23,19,16,.45);color:var(--coal);padding:15px 29px}
+    .btn-kant:hover{border-color:var(--coal)}
+
+    /* Kontaktpartiet: e-post ved siden av melding */
+    .lovet a{display:inline;margin-left:0}
+
+    @media (prefers-reduced-motion: reduce){
+      .velg svg,.flis h3 svg{transition:none}
+    }
+    @media(min-width:1021px){
+      /* PC: toppen og velgeren på første skjerm */
+      .hero{min-height:max(520px,calc(100svh - 236px))}
+      .velg .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:32px}
+      .velg ul{grid-column:1/-1;grid-row:2}
+      .velg .annet{grid-column:2;grid-row:1;margin:0}
+    }
+    @media(max-width:1020px){
+      .velg ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:720px){
+      .hero h1 .rest{font-size:.52em}
+      .velg ul{grid-template-columns:1fr;gap:8px}
+      .velg li a{padding:14px 16px}
+      .fliser{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}
+      .flis{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-content:start;padding:18px 0;border-top:1px solid var(--line)}
+      .flis img{grid-column:1;grid-row:1/5;aspect-ratio:1;align-self:start}
+      .flis h3,.flis .lovnad,.flis .smaa,.flis .ogsaa{grid-column:2}
+      .flis h3{margin-top:-4px;font-size:1.7rem}
+      .flis .lovnad{margin-top:4px;font-size:.98rem;line-height:1.4}
+      .flis .ogsaa{margin-top:2px;padding:7px 0;justify-self:start}
+      .ringfelt .knapper{width:100%}
+      .ringfelt .btn,.kanaler .btn{flex:1 1 100%}
+    }
+  </style>
+  <link rel="canonical" href="https://synligbedrift.no/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="nb_NO" />
+  <meta property="og:site_name" content="Synlig Bedrift" />
+  <meta property="og:title" content="Synlig Bedrift | Foto, film og nettsider i Lillehammer" />
+  <meta property="og:description" content="Jeg tar bilder og film og lager nettsider for bedrifter i Lillehammer og Innlandet. Ring 944 74 444." />
+  <meta property="og:url" content="https://synligbedrift.no/" />
+  <meta property="og:image" content="https://synligbedrift.no/assets/img/og-forside.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://synligbedrift.no/#business",
+  "address": { "@type": "PostalAddress", "streetAddress": "Kristen Holbøs veg 12", "postalCode": "2615", "addressLocality": "Lillehammer", "addressRegion": "Innlandet", "addressCountry": "NO" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 61.1153, "longitude": 10.4662 },
+  "name": "Synlig Bedrift",
+  "url": "https://synligbedrift.no/",
+  "telephone": "+47 944 74 444",
+  "email": "roger@synligbedrift.no",
+  "legalName": "Synlig Bedrift AS",
+  "description": "Foto, film og nettsider som gir bedrifter i Lillehammer og Innlandet flere kunder, med søk og annonsering, alt hos én person.",
+  "logo": "https://synligbedrift.no/assets/img/logo.png",
+  "image": "https://synligbedrift.no/assets/img/logo.png",
+  "priceRange": "Pris etter avtale",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://synligbedrift.no/om/#roger",
+    "name": "Roger Hjelmstadstuen",
+    "url": "https://synligbedrift.no/om/",
+    "sameAs": [
+      "https://www.linkedin.com/in/rogerhjelmstadstuen"
+    ],
+    "jobTitle": "Grunnlegger og daglig leder",
+    "description": "Roger Hjelmstadstuen er grunnlegger og daglig leder av Synlig Bedrift. Han lager nettsider og innhold – tekst, foto og film – for bedrifter i Lillehammer og Innlandet, og gjør jobben selv. Før det jobbet han med sosiale medier og arrangementer i Hafjell (2010–2017) og i digitalbyrået Sempro (2017–2019), og var profesjonell snowboardkjører fra 1996 til 2006.",
+    "email": "roger@synligbedrift.no",
+    "telephone": "+4794474444",
+    "worksFor": {
+      "@id": "https://synligbedrift.no/#business"
+    },
+    "knowsAbout": [
+      "SEO",
+      "digital markedsføring",
+      "nettsider",
+      "Google Ads",
+      "AI-søk",
+      "videoproduksjon",
+      "bedriftsfoto",
+      "merkevarebygging"
+    ]
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Lillehammer"
+    },
+    {
+      "@type": "City",
+      "name": "Gjøvik"
+    },
+    {
+      "@type": "City",
+      "name": "Hamar"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Gudbrandsdalen"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Innlandet"
+    }
+  ],
+  "sameAs": [
+    "https://g.page/r/CSkgg7LUjvrYEBM"
+  ]
+}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-001FJ88102');
+  </script>
+</head>
+<body><div style="position:fixed;left:0;right:0;top:0;z-index:99999;background:#c0762c;color:#171310;font:600 12px/1.6 Inter,sans-serif;text-align:center;padding:2px 8px;pointer-events:none">Forhåndsvisning · ikke live · skjemaet sender ikke</div>
+
+  <header id="hdr" class="site">
+    <div class="wrap">
+      <a class="logo" href="https://synligbedrift.no/">Synlig <em>Bedrift</em></a>
+      <nav class="desktop">
+        <a href="https://synligbedrift.no/fotograf-lillehammer/">Foto</a>
+        <a href="https://synligbedrift.no/videoproduksjon-lillehammer/">Film</a>
+        <a href="https://synligbedrift.no/nettsider-lillehammer/">Nettsider</a>
+        <a href="https://synligbedrift.no/om/">Om Roger</a>
+        <a href="https://synligbedrift.no/kontakt-oss/">Kontakt</a>
+        <a class="nav-tel" href="tel:+4794474444">Ring 944 74 444</a>
+      </nav>
+      <button class="burger" aria-label="Meny"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu">
+    <a href="https://synligbedrift.no/fotograf-lillehammer/">Foto</a>
+    <a href="https://synligbedrift.no/videoproduksjon-lillehammer/">Film</a>
+    <a href="https://synligbedrift.no/nettsider-lillehammer/">Nettsider</a>
+    <a href="https://synligbedrift.no/om/">Om Roger</a>
+    <a href="https://synligbedrift.no/kontakt-oss/">Kontakt</a>
+    <a href="tel:+4794474444">Ring 944 74 444</a>
+  </div>
+
+  <main>
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-tekst">
+      <h1><span class="linje">Bli funnet.</span> <span class="linje">Bli valgt.</span> <span class="rest">Foto, film og nettsider som gir bedrifter i Lillehammer flere kunder</span></h1>
+      <p>Jeg er Roger Hjelmstadstuen.<br />Ring eller send melding, så fikser jeg det.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lys" href="tel:+4794474444">Ring 944 74 444</a>
+        <a class="btn btn-ghost" href="sms:+4794474444" data-melding>Send melding</a>
+      </div>
+    </div>
+    <figure class="hero-foto">
+      <img src="assets/img/foto-interoptik-harald-lupe.webp" srcset="assets/img/foto-interoptik-harald-lupe-800.webp 800w, assets/img/foto-interoptik-harald-lupe-1200.webp 1200w, assets/img/foto-interoptik-harald-lupe.webp 1600w, assets/img/foto-interoptik-harald-lupe-2000.webp 2000w" sizes="(max-width: 720px) 165vw, (max-width: 1020px) 130vw, 75vw" alt="Urmaker Harald med lupe i verkstedet hos Interoptik Andresen på Lillehammer" width="1600" height="1067" fetchpriority="high" decoding="async" />
+      <figcaption>Harald, urmaker hos Interoptik Andresen. Foto: Roger</figcaption>
+    </figure>
+  </section>
+
+  <!-- ═══ VELGEREN: fire store valg rett til riktig side ═══ -->
+  <nav class="velg" aria-labelledby="velg-tittel">
+    <div class="wrap">
+      <h2 id="velg-tittel">Hva trenger du hjelp til?</h2>
+      <ul>
+        <li><a href="https://synligbedrift.no/fotograf-lillehammer/"><b>Bilder</b><small>Folk i jobb, til nettside og annonser</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
+        <li><a href="https://synligbedrift.no/videoproduksjon-lillehammer/"><b>Film</b><small>Filmet, klippet og ferdig</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
+        <li><a href="https://synligbedrift.no/nettsider-lillehammer/"><b>Nettside</b><small>Designforslag innen 24 timer</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
+        <li><a href="https://synligbedrift.no/annonsering-lillehammer/"><b>Annonser</b><small>Facebook, Instagram og Google</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></li>
+      </ul>
+      <p class="annet">Noe annet? <a href="#tjenester">Se alt jeg hjelper med</a>, eller ring <a href="tel:+4794474444">944 74 444</a>.</p>
+    </div>
+  </nav>
+
+  <!-- ═══ FLISENE: hver tjeneste til sin egen side ═══ -->
+  <section class="tilbud" id="tjenester">
+    <div class="wrap">
+      <div class="tilbud-hode">
+        <h2>Alt jeg hjelper med</h2>
+        <p>Trykk på det du lurer på, så får du vite mer. Eller ring, så tar vi det på telefonen.</p>
+      </div>
+      <ul class="fliser">
+        <li class="flis">
+          <img src="assets/img/baand-foto.webp?v=3" alt="Anleggsarbeider med hjelm som smiler, fotografert på jobb" width="640" height="427" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/bedriftsfoto-i-lillehammer/">Foto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Jeg kommer og tar bildene, på jobben og med folkene dine.</p>
+          <p class="smaa">Vi avtaler prisen først, og du ser bildene før du bestemmer deg.</p>
+          <a class="ogsaa" href="https://synligbedrift.no/fotograf-lillehammer/">Fotograf i Lillehammer</a>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-film.webp?v=3" alt="Stillbilde fra film: småbåthavn og by sett fra lufta" width="640" height="427" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/videoproduksjon-lillehammer/">Film <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Jeg filmer, klipper og leverer ferdig film.</p>
+          <a class="ogsaa" href="https://synligbedrift.no/reklamefilm-lillehammer/">Reklamefilm til annonser</a>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-drone.webp" alt="Dronefoto av Hafjell med hytter og utsikt over dalen" width="640" height="427" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/drone-lillehammer/">Drone <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Bilder og film fra lufta, av eiendom, bygg, anlegg og arrangement.</p>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-nettside.webp?v=3" alt="Skjermbilde av nettsiden til Kim Kran" width="640" height="427" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/nettsider-lillehammer/">Nettsider <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Innen 24&nbsp;timer har du et designforslag.</p>
+          <p class="smaa">Gjelder hverdager. Har du en side i dag, ser jeg på den først.</p>
+          <a class="ogsaa" href="https://synligbedrift.no/nettsider-innlandet/">Nettsider i Hamar, Gjøvik og Innlandet</a>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-nettbutikk.webp?v=3" alt="Kvinne i sølvfarget boblejakke og pannebånd, produktbilde til nettbutikk" width="640" height="428" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/nettbutikk-lillehammer/">Nettbutikk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Nettbutikk i Shopify. Jeg setter opp butikken og tar bildene.</p>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-annonser.webp?v=3" alt="Logoene til Facebook, Instagram og Google" width="640" height="428" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/annonsering-lillehammer/">Annonser <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Jeg setter opp annonsene og følger med på dem.</p>
+          <a class="ogsaa" href="https://synligbedrift.no/betalt-sok-pa-google/">Betalt søk på Google</a>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-google.webp?v=3" alt="Google-logoen og en kartnål" width="640" height="428" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/seo-lillehammer/">Synlig på Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Jeg tar en sjekk for deg. Du får det ekte svaret.</p>
+          <p class="smaa">Gratis. Jeg søker det kundene dine søker, og ser om du kommer opp.</p>
+          <a class="ogsaa" href="https://synligbedrift.no/google-bedriftsprofil-lillehammer/">Google Bedriftsprofil</a>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-ai.webp?v=3" alt="Logoene til ChatGPT, Claude og Grok" width="640" height="428" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/ai-sok-lillehammer/">Synlig i AI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Jeg tar en sjekk for deg. Du får det ekte svaret.</p>
+          <p class="smaa">Gratis. Jeg spør ChatGPT det kundene dine spør om, og ser om du blir nevnt.</p>
+        </li>
+        <li class="flis">
+          <img src="assets/img/baand-some.webp" alt="Stillbilde fra film for Lillehammer Bakeri: en ansatt betjener en kunde ved disken" width="640" height="427" loading="lazy" decoding="async" />
+          <h3><a href="https://synligbedrift.no/sosiale-medier-lillehammer/">Sosiale medier <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></h3>
+          <p class="lovnad">Innhold og oppfølging på Facebook og Instagram.</p>
+        </li>
+      </ul>
+      <p class="stige-linje">De fleste begynner med bilder. Så kommer nettsiden, og etter hvert annonsene.</p>
+      <div class="ringfelt">
+        <div>
+          <h2>Vet du hva du trenger?</h2>
+          <p>Ring eller send melding, så fikser jeg det.</p>
+        </div>
+        <div class="knapper">
+          <a class="btn btn-kull" href="tel:+4794474444">Ring 944 74 444</a>
+          <a class="btn btn-kant" href="sms:+4794474444" data-melding>Send melding</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ARBEIDET ═══ -->
+  <section class="arbeid" id="arbeid">
+    <div class="wrap">
+      <div class="arbeid-hode">
+        <h2>Alt her har jeg laget selv</h2>
+        <p>Bilder, film og nettsider for bedrifter i Innlandet.</p>
+      </div>
+    </div>
+    <figure class="fullbredde">
+      <img src="assets/img/foto-lillehammer-bakeri-ansatte.webp" alt="Tre ansatte i forklær foran Lillehammer Bakeri, med norske flagg" width="1600" height="1067" loading="lazy" decoding="async" />
+      <figcaption><b>Lillehammer Bakeri</b><span>Foto</span></figcaption>
+    </figure>
+    <div class="wrap">
+      <div class="galleri">
+        <figure class="verk s8" style="--f:16/9">
+          <span class="ramme film"><video controls preload="none" playsinline poster="assets/img/film-mjosstrada-plakat.webp" title="Prosjektfilm fra Mjøsstrada på Hamar for Solsteingruppen" aria-label="Prosjektfilm fra Mjøsstrada på Hamar for Solsteingruppen"><source src="https://media.synligbedrift.no/film/mjosstrada-solsteingruppen.mp4" type="video/mp4" /></video><button type="button" class="spill" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>Se filmen</span></button></span>
+          <figcaption><b>Solsteingruppen, Mjøsstrada</b><span>Film</span></figcaption>
+        </figure>
+        <figure class="verk s4 fyll" style="--f:4/5">
+          <span class="ramme"><img src="assets/img/foto-interoptik-klokke.webp" alt="Armbåndsur med grønn og svart ramme holdt opp i butikken hos Interoptik Andresen" width="1000" height="1500" loading="lazy" decoding="async" /></span>
+          <figcaption><b>Interoptik Andresen</b><span>Foto</span></figcaption>
+        </figure>
+        <figure class="verk s4 fyll" style="--f:4/5">
+          <span class="ramme"><img src="assets/img/foto-vevig-montor.webp" alt="Montør fra Vevig med hjelm og hørselvern i arbeid i skogen" width="1201" height="1600" loading="lazy" decoding="async" /></span>
+          <figcaption><b>Vevig</b><span>Foto</span></figcaption>
+        </figure>
+        <figure class="verk s8" style="--f:16/10">
+          <a class="ramme" href="https://lillehammer-regionen.no" target="_blank" rel="noopener"><img src="assets/img/work-lillehammer-regionen.webp" alt="Nettside for Lillehammer-regionen om teknologimiljøet i regionen" width="1440" height="900" loading="lazy" decoding="async" /></a>
+          <figcaption><b>Lillehammer-regionen</b><span>Nettside</span></figcaption>
+        </figure>
+      </div>
+      <div class="mer-arbeid">
+        <a href="https://synligbedrift.no/fotograf-lillehammer/">Flere bilder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+        <a href="https://synligbedrift.no/videoproduksjon-lillehammer/">Flere filmer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+        <a href="https://synligbedrift.no/nettsider-lillehammer/">Flere nettsider <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KUNDER ═══ -->
+  <section class="kunder" id="kunder">
+    <div class="wrap">
+      <h2>Noen av bedriftene jeg har jobbet med</h2>
+      <div class="logos">
+        <img src="assets/img/kunde-fjellpulken.png" alt="Fjellpulken" loading="lazy" />
+        <img src="assets/img/kunde-faun.png" alt="Faun" loading="lazy" />
+        <img src="assets/img/kunde-gausdal.png" alt="Gausdal Landhandleri" loading="lazy" />
+        <img src="assets/img/kunde-solstein.png" alt="Solstein Gruppen" loading="lazy" />
+        <img src="assets/img/kunde-lillehammersport.png" alt="Lillehammer Sport" loading="lazy" />
+        <img src="assets/img/kunde-strada.png" alt="Strada" loading="lazy" />
+        <img src="assets/img/kunde-vevig.png" alt="Vevig" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KONTAKT: ring, melding, e-post, skjema ═══ -->
+  <section class="bestill" id="bestill">
+    <div class="wrap">
+      <div class="bestill-grid">
+        <div>
+          <h2>Ring eller send melding.</h2>
+          <a class="tel-stor" href="tel:+4794474444">944 74 444</a>
+          <div class="kanaler"><a class="btn btn-lys" href="sms:+4794474444" data-melding>Send melding</a><a class="btn btn-ghost" href="mailto:roger@synligbedrift.no">Send e-post</a></div>
+          <p class="lovet">Ring, send SMS eller skriv til <a href="mailto:roger@synligbedrift.no">roger@synligbedrift.no</a>. Så fikser jeg det.</p>
+          <div class="roger">
+            <img src="assets/img/roger.webp" alt="Roger Hjelmstadstuen, grunnlegger av Synlig Bedrift" width="980" height="980" loading="lazy" decoding="async" />
+            <div>
+              <p>Jeg heter Roger Hjelmstadstuen. Du snakker med meg hele veien, for det er jeg som gjør jobben.</p>
+              <a href="https://synligbedrift.no/om/">Les mer om meg</a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="skjema-tittel" id="skjema-tittel">Spør om noe, eller be om et tilbud</h3>
+          <form class="skjema" data-forside-skjema aria-labelledby="skjema-tittel" novalidate>
+            <fieldset>
+              <legend>Hva vil du ha?</legend>
+              <div class="valg">
+                <label><input type="radio" name="valg" value="bilder" /><span>Bilder</span></label>
+                <label><input type="radio" name="valg" value="film" /><span>Film</span></label>
+                <label><input type="radio" name="valg" value="hjemmeside" /><span>Designforslag</span></label>
+                <label><input type="radio" name="valg" value="nettbutikk" /><span>Nettbutikk</span></label>
+                <label><input type="radio" name="valg" value="annonser" /><span>Annonser</span></label>
+                <label><input type="radio" name="valg" value="google" /><span>Google-sjekk</span></label>
+                <label><input type="radio" name="valg" value="ai" /><span>AI-sjekk</span></label>
+                <label><input type="radio" name="valg" value="prat" checked /><span>Et spørsmål</span></label>
+              </div>
+            </fieldset>
+            <div class="rad2">
+              <div class="felt-boks hel">
+                <label class="felt" for="fs-melding">Hva trenger du hjelp til? (valgfritt)</label>
+                <textarea id="fs-melding" name="melding" rows="2" placeholder="F.eks. ny nettside, bilder av butikken, eller et spørsmål"></textarea>
+              </div>
+              <div class="felt-boks">
+                <label class="felt" for="fs-navn">Navn</label>
+                <input id="fs-navn" name="navn" type="text" autocomplete="name" required />
+              </div>
+              <div class="felt-boks">
+                <label class="felt" for="fs-kontakt">Telefon eller e-post</label>
+                <input id="fs-kontakt" name="kontakt" type="text" autocomplete="tel" required />
+              </div>
+              <div class="felt-boks hel">
+                <label class="felt" for="fs-bedrift">Bedrift eller nettside (valgfritt)</label>
+                <input id="fs-bedrift" name="bedrift" type="text" autocomplete="organization" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-lys send">Send</button>
+            <p class="feil" role="alert" hidden></p>
+            <p class="fotnote">Du trenger ikke snakke med meg. Vil du bare ha et tilbud, sender jeg det på e-post. Svar som regel samme dag, og jeg bruker det du skriver bare til det. <a href="https://synligbedrift.no/personvern/">Personvern</a></p>
+          </form>
+          <div id="form-success" tabindex="-1" hidden style="display:none">
+            <h3>Takk!</h3>
+            <p>Jeg tar kontakt, som regel samme dag. Haster det, ring <a href="tel:+4794474444">944&nbsp;74&nbsp;444</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="kort-om">
+        <h2>Kort om Synlig Bedrift</h2>
+        <p>Synlig Bedrift er et <a href="https://synligbedrift.no/markedsforingsbyra-lillehammer/">lite byrå på Lillehammer</a>. Jeg tar foto og film og lager nettsider for bedrifter her og i resten av Innlandet. Trenger du mer, hjelper jeg også med <a href="https://synligbedrift.no/google-ads-lillehammer/">Google Ads</a>, <a href="https://synligbedrift.no/sosiale-medier-lillehammer/">sosiale medier</a>, <a href="https://synligbedrift.no/google-bedriftsprofil-lillehammer/">Google Bedriftsprofil</a>, <a href="https://synligbedrift.no/innholdsproduksjon-lillehammer/">innhold</a>, <a href="https://synligbedrift.no/strategi-lillehammer/">strategi</a> og <a href="https://synligbedrift.no/webanalyse-lillehammer/">webanalyse</a>.</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <div class="ringlinje"><a href="tel:+4794474444">Ring 944 74 444</a><a href="sms:+4794474444">Send melding</a></div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <div class="fl">Synlig <em style="font-style:normal;color:var(--amber)">Bedrift</em></div>
+          <p style="font-weight:600;color:var(--bone)">Bli funnet. Bli valgt.</p>
+          <p>Nettsider og innhold som gir bedrifter i Lillehammer flere kunder.</p>
+          <p><a href="https://synligbedrift.no/markedsforingsbyra-lillehammer/">Markedsføringsbyrå Lillehammer</a></p>
+        </div>
+        <div>
+          <div class="fl" style="font-size:.85rem">Tjenester</div>
+          <p><a href="https://synligbedrift.no/strategi-lillehammer/">Strategi</a></p>
+          <p><a href="https://synligbedrift.no/nettsider-lillehammer/">Nettsider</a></p>
+          <p><a href="https://synligbedrift.no/nettbutikk-lillehammer/">Nettbutikk</a></p>
+          <p><a href="https://synligbedrift.no/innholdsproduksjon-lillehammer/">Innhold</a></p>
+          <p><a href="https://synligbedrift.no/seo-lillehammer/">SEO</a></p>
+          <p><a href="https://synligbedrift.no/ai-sok-lillehammer/">AI-søk</a></p>
+          <p><a href="https://synligbedrift.no/annonsering-lillehammer/">Annonsering</a></p>
+          <p><a href="https://synligbedrift.no/google-ads-lillehammer/">Google Ads</a></p>
+        </div>
+        <div>
+          <div class="fl" style="font-size:.85rem">&nbsp;</div>
+          <p><a href="https://synligbedrift.no/sosiale-medier-lillehammer/">Sosiale medier</a></p>
+          <p><a href="https://synligbedrift.no/videoproduksjon-lillehammer/">Videoproduksjon</a></p>
+          <p><a href="https://synligbedrift.no/bedriftsfoto-i-lillehammer/">Bedriftsfoto</a></p>
+          <p><a href="https://synligbedrift.no/drone-lillehammer/">Dronefoto</a></p>
+          <p><a href="https://synligbedrift.no/webanalyse-lillehammer/">Webanalyse</a></p>
+          <p><a href="https://synligbedrift.no/innsikt/">Innsikt</a></p>
+        </div>
+        <div>
+          <div class="fl" style="font-size:.85rem">Kontakt</div>
+          <p><a href="tel:+4794474444">944 74 444</a></p>
+          <p><a href="mailto:roger@synligbedrift.no">roger@synligbedrift.no</a></p>
+          <p>Lillehammer, Innlandet</p>
+          <p><a href="https://www.linkedin.com/in/rogerhjelmstadstuen" target="_blank" rel="noopener">LinkedIn</a></p>
+          <p><a href="https://synligbedrift.no/personvern/">Personvern</a></p>
+          <p><a href="https://synligbedrift.no/personvern/" data-sb-samtykke>Informasjonskapsler</a></p>
+          <p style="margin-top:12px">© 2026 Synlig Bedrift AS · org.nr. 915 243 711</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/synlig2.js?v=5" defer></script>
+  <script src="assets/js/forside.js?v=7" defer></script>
+</body>
+</html>
